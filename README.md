@@ -146,6 +146,7 @@ python cve98260.py --list                 # 设备列表
 python cve98260.py root                   # 默认：一次性 uid0（打印 ROOT_SHELL_OK）
 python cve98260.py leak                   # 只泄漏（等价 timer leak）
 python cve98260.py fake                   # KernelSU late-load（概率性）
+python cve98260.py fake --retry 3 --reboot-on-fail   # 撞不上就自动重启重试
 ```
 
 多设备时弹出方向键选择器（`↑/↓` 或 `k/j`，`Enter` 确认，`q` 退出）；非 TTY 退化为编号选择。
