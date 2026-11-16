@@ -347,11 +347,18 @@ def main():
     proc = subprocess.Popen([adb, "-s", serial, "shell", cmd],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace")
+    parked = False
     deadline = time.time() + args.timeout
     try:
         for line in iter(proc.stdout.readline, ""):
             sys.stdout.write(line)
             sys.stdout.flush()
+            low = line.lower()
+            if ("parking without reap" in low or "holding zombie" in low
+                    or "parked" in low):
+                print("[!] exploit parked (race lost) -> reboot the device")
+                parked = True
+                break
             if time.time() > deadline:
                 print("[!] client timeout")
                 break
@@ -360,6 +367,8 @@ def main():
             proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             proc.terminate()
+    if parked:
+        return 3
     return 0 if proc.returncode == 0 else 1
 
 
