@@ -247,9 +247,9 @@ def preflight(dev):
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
-        description="CVE-2026-98260 research orchestrator (probe / ids / leak)")
-    parser.add_argument("mode", nargs="?", default="probe",
-                        choices=["probe", "ids", "leak"])
+        description="CVE-2026-98260 orchestrator (root / ids / leak / fake / probe)")
+    parser.add_argument("mode", nargs="?", default="root",
+                        choices=["root", "ids", "leak", "fake", "probe"])
     parser.add_argument("--seconds", type=int, default=6,
                         help="leak window in seconds (default 6)")
     parser.add_argument("--adb")

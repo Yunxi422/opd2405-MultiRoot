@@ -128,7 +128,7 @@ while [ $# -gt 0 ]; do
 done
 
 case "${MODE:-}" in
-  probe|ids|leak) ;;
+  root|shell|ids|leak|fake|probe) ;;
   *) log "[-] unknown mode: ${MODE:-<none>}"; usage; exit 2 ;;
 esac
 
@@ -151,8 +151,16 @@ if [ "$MODE" != "probe" ]; then
   set_buffer
 fi
 
-log "[*] exec: $TIMER $MODE ${SECS:-}"
-if [ -n "${SECS:-}" ]; then
+if [ "$MODE" = "root" ]; then
+  log "[*] exec: $TIMER   (default: one-shot uid0)"
+  "$TIMER" 2>&1 | while IFS= read -r line; do log "$line"; done
+  rc=$?
+elif [ "$MODE" = "probe" ] && [ -x "$SELF_DIR/recon" ]; then
+  log "[*] exec: $SELF_DIR/recon probe"
+  "$SELF_DIR/recon" probe 2>&1 | while IFS= read -r line; do log "$line"; done
+  rc=$?
+elif [ -n "${SECS:-}" ]; then
+  log "[*] exec: $TIMER $MODE ${SECS:-}"
   "$TIMER" "$MODE" "$SECS" 2>&1 | while IFS= read -r line; do log "$line"; done
   rc=$?
 else
