@@ -45,6 +45,7 @@ usage() {
     "  -s, --serial S     label only (host-side selection)" \
     "      --skip-slab    skip slab check" \
     "      --any-kernel   skip kernel check" \
+    "  -f, --force        accepted for compatibility (no boot guard here)" \
     "  -h, --help"
 }
 
@@ -120,6 +121,7 @@ while [ $# -gt 0 ]; do
     -l|--log) LOG=$2; shift 2 ;;
     -b|--buffer) BUFFER_KB=$2; shift 2 ;;
     -s|--serial) SERIAL=$2; shift 2 ;;
+    -f|--force) FORCE=1; shift ;;
     --skip-slab) SKIP_SLAB=1; shift ;;
     --any-kernel) ANY_KERNEL=1; shift ;;
     -h|--help) usage; exit 0 ;;
@@ -128,9 +130,12 @@ while [ $# -gt 0 ]; do
 done
 
 case "${MODE:-}" in
-  root|shell|ids|leak|fake|probe) ;;
+  root|shell|ids|leak|fake|probe|verify) ;;
   *) log "[-] unknown mode: ${MODE:-<none>}"; usage; exit 2 ;;
 esac
+
+# `verify` is the legacy name for the one-shot real-cred uid0 run.
+[ "$MODE" = "verify" ] && MODE=root
 
 [ -r "$TIMER" ] || die "timer binary not found: $TIMER"
 [ -x "$TIMER" ] || chmod 755 "$TIMER" 2>/dev/null
