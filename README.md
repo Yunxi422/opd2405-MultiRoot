@@ -59,7 +59,9 @@ python main.py cve-2026-99491 fake resukisu --dry-run
 ## 未包含
 
 - cve-2026-143204 : TCP OOO 队列 UAF / UAR，公开资料与本机试验均未能在 OPD2405 上通过 race gate（始终 `pooo=1 rmem=1344 bl=0 root=0`，未出现 `rmem=0 root=1`），故不收录。
-- 其他 CVE（43284 / 43499 / 64560 / 2025-40214 等）：无本机适配与实测。
+- cve-2026-43499 : GhostLock（rtmutex / futex PI，`remove_waiter()` 误用 `current` 而非 `waiter::task`）；本机 `6.1.157` 的 `vmlinux` 反汇编显示已是修复版（`remove_waiter` 读 `waiter->task`、锁 `waiter_task->pi_lock`、`rt_mutex_adjust_prio_chain(..., waiter_task)`），不可用于提权（仅缺后续的 `!waiter_task` NULL 检查，属 DoS 面）。
+- cve-2026-43284 : Dirty Frag（xfrm ESP-in-UDP 共享 frag 原地解密写 page cache）；本机 `esp_input` / `esp6_input` 虽没有 `skb_has_shared_frag()` 检查，但 6.1 没有 `MSG_SPLICE_PAGES` 零拷贝路径（`__ip_append_data` 无对应分支、无 `skb_splice_from_iter`），属意外缓解（accidental mitigation）；且 `CONFIG_USER_NS=n`、shell `CapEff=0` 无 `CAP_NET_ADMIN`，不可用。
+- 其他 CVE（64560 / 2025-40214 等）：无本机适配与实测。
 
 ---
 
