@@ -46,7 +46,7 @@
   `vmlinux`/符号表重算链接地址生成；`CVE-2026-53361/ek-g80a775ace889.ksyms` 由 OPD2405
   `vmlinux` 符号表导出。
 - 其余（`post_root.sh`、`post_fake.sh`、`fake_load.sh`、`ksu_helper.c`、`cve53361.py` 等）
-  为本仓库自写，GPL-2.0；更细的逐项来源见 `CVE-2026-53361/THIRD_PARTY_NOTICES.md`。
+  为本仓库自写，GPL-2.0。
 
 ## 其他
 
