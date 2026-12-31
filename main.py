@@ -8,13 +8,16 @@ root.  Dispatches to the existing per-CVE host orchestrators in this repo:
     python main.py cve-2026-98260 fake resukisu --reboot-on-fail --retry 3
     python main.py cve-2026-98260 root
     python main.py cve-2026-99491 fake resukisu
+    python main.py cve-2026-53361 fake resukisu
+    python main.py cve-2026-53361 root
 
     python main.py cve-2026-98260 fake --manager com.resukisu.resukisu
-    python main.py cve-2026-98260 probe --dry-run
+    python main.py cve-2026-53361 probe --dry-run
 
 Arguments:
-    <cve>        cve-2026-98260 | cve-2026-99491 (aliases: 98260, 99491, ...)
-    <mode>       module mode; default: 98260 -> root, 99491 -> fake
+    <cve>        cve-2026-98260 | cve-2026-99491 | cve-2026-53361
+                 (aliases: 98260, 99491, 53361, ...)
+    <mode>       module mode; default: 98260 -> root, 99491/53361 -> fake
     [manager]    optional positional SU manager alias or package name
                  (same as --manager; e.g. resukisu, kernelsu, sukisu, ...)
     ...          every remaining flag is forwarded to the module unchanged
@@ -56,6 +59,19 @@ TARGETS = {
             "python main.py cve-2026-99491 fake resukisu --reboot-on-fail --retry 3 --clean",
         ],
     },
+    "cve-2026-53361": {
+        "title": "CVE-2026-53361 (AF_UNIX GC / EK-53361 safegate + cred write)",
+        "module": ROOT / "CVE-2026-53361" / "cve53361.py",
+        "modes": ["fake", "root", "probe"],
+        "default_mode": "fake",
+        "manager": True,
+        "examples": [
+            "python main.py cve-2026-53361 fake resukisu",
+            "python main.py cve-2026-53361 fake resukisu --reboot-on-fail --retry 3 --clean",
+            "python main.py cve-2026-53361 root",
+            "python main.py cve-2026-53361 probe --dry-run",
+        ],
+    },
 }
 
 ALIASES = {
@@ -67,6 +83,10 @@ ALIASES = {
     "cve99491": "cve-2026-99491",
     "cve_2026_99491": "cve-2026-99491",
     "cve-2026-99491": "cve-2026-99491",
+    "53361": "cve-2026-53361",
+    "cve53361": "cve-2026-53361",
+    "cve_2026_53361": "cve-2026-53361",
+    "cve-2026-53361": "cve-2026-53361",
 }
 
 
