@@ -1,4 +1,4 @@
-# OPD2405 MultiRoot · OPPO Pad 3 现有 root 方案（截止 2026-12-29）
+# OPD2405 MultiRoot · OPPO Pad 3 现有 root 方案
 
 面向 **OPPO Pad 3（OPD2405 / OP6159L1，Android 16，ColorOS `16.0.5.1301(CN01)`，内核 `6.1.157-android14-11-o-g80a775ace889`）** 的临时 root 方案。
 
@@ -55,9 +55,9 @@ python main.py cve-2026-53361 probe --dry-run
 
 | 命令 | 结束状态 |
 |---|---|
-| `python main.py cve-2026-98260 fake resukisu ...` | `KSU_LOADED` → `su -c id` → `uid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live`（2026-12-29） |
-| `python main.py cve-2026-99491 fake resukisu ...` | `TOOL_RC=0` → `su -c id` → `uid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live`（2026-12-29） |
-| `python main.py cve-2026-53361 fake resukisu --clean` | `CVE53361_RESULT=OK`（`root=1 ksu=1 crown=1 enforce_after=1`）→ `su -c id` → `uid=0(root) gid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live`，内核 `Crowning manager: com.resukisu.resukisu`，ReSukiSU 显示「工作中 LKM 越狱模式」（2026-12-31，重启后 fresh boot） |
+| `python main.py cve-2026-98260 fake resukisu ...` | `KSU_LOADED` → `su -c id` → `uid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live` |
+| `python main.py cve-2026-99491 fake resukisu ...` | `TOOL_RC=0` → `su -c id` → `uid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live` |
+| `python main.py cve-2026-53361 fake resukisu --clean` | `CVE53361_RESULT=OK`（`root=1 ksu=1 crown=1 enforce_after=1`）→ `su -c id` → `uid=0(root) gid=0(root) … context=u:r:ksu:s0`，`Enforcing`，`kernelsu … Live`，内核 `Crowning manager: com.resukisu.resukisu`，ReSukiSU 显示「工作中 LKM 越狱模式」 |
 
 共同前提：`adb shell`（uid 2000，`u:r:shell:s0`，组含 `readtracefs` / `uhid`）；已安装 ReSukiSU（`com.resukisu.resukisu` v4.2.0-rc3）。一次开机只成功一次，失败/parked 后需重启再来。
 
