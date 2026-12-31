@@ -60,7 +60,7 @@ TARGETS = {
         ],
     },
     "cve-2026-53361": {
-        "title": "CVE-2026-53361 (AF_UNIX GC / EK-53361 safegate + cred write)",
+        "title": "CVE-2026-53361 (AF_UNIX GC / oob_skb UAF safegate + cred write)",
         "module": ROOT / "CVE-2026-53361" / "cve53361.py",
         "modes": ["fake", "root", "probe"],
         "default_mode": "fake",

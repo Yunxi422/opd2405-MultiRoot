@@ -32,19 +32,18 @@
 - 本仓库自写：`calibrate.py`、`build.sh`、`late-load.sh`、`run.sh`、`cve99491.py`、`README.md`。
   更细的逐项来源见 `CVE-2026-99491/THIRD_PARTY_NOTICES.md`。
 
-## CVE-2026-53361・EK-53361 / AF_UNIX GC 链
+## CVE-2026-53361・AF_UNIX GC 链
 
-- `CVE-2026-53361/EK-53361`：ExtractKit `payload/ek53361` 的引擎二进制（未修改），
+- `CVE-2026-53361/engine`：ExtractKit `payload/ek53361` 的引擎二进制（未修改），
   上游 [`Aoki-Shinshi/CVE-2026-53361`](https://github.com/Aoki-Shinshi/CVE-2026-53361)
   clean-room research harness（Aoki-Shinshi / woshigenm），**MPL-2.0**；NOTICE 与许可副本见
   `CVE-2026-53361/third_party/{NOTICE-ek53361.txt,LICENSE-MPL-2.0.txt}`。
-- `CVE-2026-53361/ek-extractko`、`CVE-2026-53361/ek-loader`：ExtractKit payload 工具
+- `CVE-2026-53361/extractko`、`CVE-2026-53361/loader`：ExtractKit payload 工具
   （二进制未修改；MPL-2.0 / MIT）。
 - `CVE-2026-53361/cve53361.sh`：由 ExtractKit 的 `ek53361_chain.sh` 改写（不再 pin
-  `post.sh`、去掉 `execprobe` 强制判据、按 `EK53361_MODE` 验收、加 fake 管理器加冕）。
-- `CVE-2026-53361/EK-53361.profile`：以 ExtractKit 的 6.1.157 KMI 模板为底，按 OPD2405
-  `vmlinux`/符号表重算链接地址生成；`CVE-2026-53361/ek-g80a775ace889.ksyms` 由 OPD2405
-  `vmlinux` 符号表导出。
+  `post.sh`、去掉 `execprobe` 强制判据、按 `CVE53361_MODE` 验收、加 fake 管理器加冕）。
+- `CVE-2026-53361/cve53361.sh` 内嵌的 profile：以 ExtractKit 的 6.1.157 KMI 模板为底，按 OPD2405
+  `vmlinux`/符号表重算链接地址生成；`CVE-2026-53361/ksyms` 由 OPD2405 `vmlinux` 符号表导出。
 - 其余（`post_root.sh`、`post_fake.sh`、`fake_load.sh`、`ksu_helper.c`、`cve53361.py` 等）
   为本仓库自写，GPL-2.0。
 
