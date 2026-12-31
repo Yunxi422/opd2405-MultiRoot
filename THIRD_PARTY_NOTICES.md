@@ -38,15 +38,15 @@
   上游 [`Aoki-Shinshi/CVE-2026-53361`](https://github.com/Aoki-Shinshi/CVE-2026-53361)
   clean-room research harness（Aoki-Shinshi / woshigenm），**MPL-2.0**；NOTICE 与许可副本见
   `CVE-2026-53361/third_party/{NOTICE-ek53361.txt,LICENSE-MPL-2.0.txt}`。
+- `CVE-2026-53361/ek-extractko`、`CVE-2026-53361/ek-loader`：ExtractKit payload 工具
+  （二进制未修改；MPL-2.0 / MIT）。
+- `CVE-2026-53361/cve53361.sh`：由 ExtractKit 的 `ek53361_chain.sh` 改写（不再 pin
+  `post.sh`、去掉 `execprobe` 强制判据、按 `EK53361_MODE` 验收、加 fake 管理器加冕）。
 - `CVE-2026-53361/EK-53361.profile`：以 ExtractKit 的 6.1.157 KMI 模板为底，按 OPD2405
-  `vmlinux`/符号表重算链接地址生成；`CVE-2026-53361/ek-g80a775ace889.ksyms`：由 OPD2405
-  `vmlinux` 导出的 107663 个符号（供 `sigclear` 使用）。
-- `CVE-2026-53361/ek53361_chain.sh`：由 ExtractKit 的 `ek53361_chain.sh` 改写（不再 pin
-  `post.sh`、去掉 `execprobe` 强制判据、按 `EK53361_MODE` 验收）。
-- `CVE-2026-53361/{post_root.sh,post_fake.sh,fake_load.sh,cve53361.py,README.md,
-  THIRD_PARTY_NOTICES.md}`：本仓库自写，GPL-2.0；`fake_load.sh` 仅调用已安装管理器提供的
-  `ksud` 二进制。
-- 更细的逐项来源见 `CVE-2026-53361/THIRD_PARTY_NOTICES.md`。
+  `vmlinux`/符号表重算链接地址生成；`CVE-2026-53361/ek-g80a775ace889.ksyms` 由 OPD2405
+  `vmlinux` 符号表导出。
+- 其余（`post_root.sh`、`post_fake.sh`、`fake_load.sh`、`ksu_helper.c`、`cve53361.py` 等）
+  为本仓库自写，GPL-2.0；更细的逐项来源见 `CVE-2026-53361/THIRD_PARTY_NOTICES.md`。
 
 ## 其他
 

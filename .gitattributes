@@ -10,3 +10,9 @@
 tool binary
 timer binary
 recon binary
+EK-53361 binary
+ek-extractko binary
+ek-loader binary
+ksu_helper binary
+*.ksyms text eol=lf
+*.profile text eol=lf
